@@ -1,0 +1,26 @@
+/* Shared tokens for the three design options. Accent: hibiscus. */
+@font-face { font-family: 'Geist'; src: url(fonts/Geist-Variable.woff2) format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Geist Mono'; src: url(fonts/GeistMono-Variable.woff2) format('woff2'); font-weight: 100 900; }
+:root {
+  --bg: #fff; --fg: #0a0a0a; --muted: #6b6b6b; --faint: #a3a3a3; --line: #e5e5e5; --soft: #f3f3f3;
+  --accent: #e0246b; --accent-soft: rgba(224, 36, 107, 0.1); --on-accent: #fff;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0a0a0a; --fg: #ededed; --muted: #8a8a8a; --faint: #5c5c5c; --line: #2a2a2a; --soft: #161616;
+  --accent: #ff5c97; --accent-soft: rgba(255, 92, 151, 0.16); --on-accent: #0a0a0a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0a0a0a; --fg: #ededed; --muted: #8a8a8a; --faint: #5c5c5c; --line: #2a2a2a; --soft: #161616;
+    --accent: #ff5c97; --accent-soft: rgba(255, 92, 151, 0.16); --on-accent: #0a0a0a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
